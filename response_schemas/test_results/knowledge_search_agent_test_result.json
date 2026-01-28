@@ -1,0 +1,26 @@
+{
+  "agent_name": "Knowledge Search Agent",
+  "agent_id": "697a2d8624d446a6625b0d5f",
+  "test_message": "Tell me more about that",
+  "expected_purpose": "research",
+  "timestamp": "2026-01-28T15:40:07.069685",
+  "is_valid_json": true,
+  "validation_errors": [
+    "Missing 'status' field",
+    "Missing 'result' field",
+    "Missing 'metadata' field (optional but recommended)"
+  ],
+  "actual_response": {
+    "answer": "",
+    "sources": [],
+    "suggestions": [
+      "document overview",
+      "key facts",
+      "main topics",
+      "detailed explanation",
+      "background information"
+    ],
+    "hasMatch": false
+  },
+  "raw_response": "{\n  \"answer\": \"\",\n  \"sources\": [],\n  \"suggestions\": [\"document overview\", \"key facts\", \"main topics\", \"detailed explanation\", \"background information\"],\n  \"hasMatch\": false\n}"
+}

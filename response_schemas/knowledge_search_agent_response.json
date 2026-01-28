@@ -1,0 +1,44 @@
+{
+  "agent_name": "Knowledge Search Agent",
+  "agent_id": "697a2d8624d446a6625b0d5f",
+  "agent_purpose": "research",
+  "description": "Returns answers from PDF knowledge base with citations, or suggestions when no match found. Supports summary requests and follow-up questions.",
+  "response_schema": {
+    "answer": "string",
+    "sources": [
+      "any"
+    ],
+    "suggestions": [
+      "string"
+    ],
+    "hasMatch": "boolean"
+  },
+  "example_response": {
+    "answer": "",
+    "sources": [],
+    "suggestions": [
+      "document overview",
+      "key facts",
+      "main topics",
+      "detailed explanation",
+      "background information"
+    ],
+    "hasMatch": false
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-28T15:40:07.070351",
+  "test_message_used": "Research a sample topic for testing",
+  "actual_test_response": {
+    "answer": "",
+    "sources": [],
+    "suggestions": [
+      "document overview",
+      "key facts",
+      "main topics",
+      "detailed explanation",
+      "background information"
+    ],
+    "hasMatch": false
+  },
+  "test_passed": false
+}

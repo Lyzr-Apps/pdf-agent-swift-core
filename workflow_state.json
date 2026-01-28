@@ -1,0 +1,65 @@
+{
+  "workflow_name": "Knowledge Search Agent",
+  "workflow_type": "single_agent",
+  "created_at": "2026-01-28T00:00:00Z",
+  "agents": [
+    {
+      "agent_id": "697a2d8624d446a6625b0d5f",
+      "name": "Knowledge Search Agent",
+      "type": "single",
+      "description": "Searches PDF knowledge base to answer user queries with accurate citations. Retrieves specific facts, generates document summaries on request, and suggests alternative search terms when exact matches aren't found. Always includes source document references in responses.",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "has_knowledge_base": true,
+      "rag_id": "697a2d6fb8b4bafdd041458f",
+      "rag_name": "pdfknowledgebasecgyd",
+      "kb_name": "PDF_Knowledge_Base",
+      "trigger": "Search button on Chat Interface",
+      "response_schema_file": "response_schemas/knowledge_search_agent_response.json"
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "rag_id": "697a2d6fb8b4bafdd041458f",
+      "name": "PDF_Knowledge_Base",
+      "collection_name": "pdfknowledgebasecgyd",
+      "description": "Vector database for user PDF documents with semantic search and retrieval capabilities",
+      "status": "ready_for_documents"
+    }
+  ],
+  "workflow_graph": {
+    "nodes": [
+      {
+        "id": "user_input",
+        "type": "Input",
+        "label": "User Query",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "knowledge_search_agent",
+        "type": "Agent",
+        "label": "Knowledge Search Agent",
+        "nodeCategory": "agent",
+        "agent_id": "697a2d8624d446a6625b0d5f"
+      },
+      {
+        "id": "response_output",
+        "type": "Output",
+        "label": "Answer with Citations",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "user_input",
+        "target": "knowledge_search_agent"
+      },
+      {
+        "source": "knowledge_search_agent",
+        "target": "response_output"
+      }
+    ]
+  }
+}

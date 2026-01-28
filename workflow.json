@@ -1,0 +1,67 @@
+{
+  "nodes": [
+    {
+      "id": "user_input",
+      "type": "Input",
+      "label": "User Query",
+      "nodeCategory": "input",
+      "position": {
+        "x": 100,
+        "y": 200
+      },
+      "data": {
+        "label": "User Query",
+        "description": "User enters search query or summary request"
+      }
+    },
+    {
+      "id": "knowledge_search_agent",
+      "type": "Agent",
+      "label": "Knowledge Search Agent",
+      "nodeCategory": "agent",
+      "position": {
+        "x": 400,
+        "y": 200
+      },
+      "data": {
+        "label": "Knowledge Search Agent",
+        "agent_id": "697a2d8624d446a6625b0d5f",
+        "description": "Searches PDF knowledge base with RAG",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "has_knowledge_base": true,
+        "rag_id": "697a2d6fb8b4bafdd041458f"
+      }
+    },
+    {
+      "id": "response_output",
+      "type": "Output",
+      "label": "Answer with Citations",
+      "nodeCategory": "end",
+      "position": {
+        "x": 700,
+        "y": 200
+      },
+      "data": {
+        "label": "Answer with Citations",
+        "description": "Returns answer with source citations or alternative suggestions"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1",
+      "source": "user_input",
+      "target": "knowledge_search_agent",
+      "type": "default",
+      "animated": true
+    },
+    {
+      "id": "edge-2",
+      "source": "knowledge_search_agent",
+      "target": "response_output",
+      "type": "default",
+      "animated": true
+    }
+  ]
+}
